@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation System - Kwale County</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Donation Section -->
+    <section id="donate" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Make a Donation</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Left Column: Donation Benefits -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Why Donate?</h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Your donation helps fund community projects in Kwale County.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Support youth empowerment and sustainable development.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Every shilling counts towards building a brighter future.</span>
+                        </li>
+                    </ul>
+                    <!-- Progress Bar -->
+                    <div class="mt-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Donation Progress</h3>
+                        <div class="w-full bg-gray-200 rounded-full h-4">
+                            <div id="progressBar" class="bg-green-600 h-4 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <p id="progressText" class="mt-2 text-sm text-gray-600">KES 0 / 100,000</p>
+                    </div>
+                </div>
+                <!-- Right Column: Donation Form -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Donate Now</h3>
+                    <div id="donation-form-container">
+                        <form id="donation-form" class="space-y-4">
+                            <!-- Hidden Payment Method -->
+                            <input type="hidden" name="payment-method" value="mpesa">
+                            <!-- Name -->
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 placeholder-gray-500" placeholder="Enter your full name" required aria-required="true" aria-describedby="nameError">
+                                <div id="nameError" class="text-red-500 text-xs mt-1 hidden">Please enter your full name</div>
+                            </div>
+                            <!-- Email -->
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address *</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 placeholder-gray-500" placeholder="Enter your email address" required aria-required="true" aria-describedby="emailError">
+                                <div id="emailError" class="text-red-500 text-xs mt-1 hidden">Please enter a valid email address</div>
+                            </div>
+                            <!-- Phone -->
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number *</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">+254</span>
+                                    <input type="tel" id="phone" name="phone" class="w-full px-4 py-2 pl-12 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 placeholder-gray-500" placeholder="7XX XXX XXX" required aria-required="true" aria-describedby="phoneError">
+                                </div>
+                                <div id="phoneError" class="text-red-500 text-xs mt-1 hidden">Please enter a valid phone number starting with 7 (9 digits)</div>
+                            </div>
+                            <!-- Amount -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Donation Amount (KES) *</label>
+                                <div class="flex flex-wrap gap-2 mb-2">
+                                    <button type="button" class="amount-btn px-4 py-2 border border-green-500 rounded-md text-green-700 font-medium hover:bg-green-50 active:bg-green-100 focus:outline-none focus:ring-2 focus:ring-green-500" data-amount="500">KES 500</button>
+                                    <button type="button" class="amount-btn px-4 py-2 border border-green-500 rounded-md text-green-700 font-medium hover:bg-green-50 active:bg-green-100 focus:outline-none focus:ring-2 focus:ring-green-500" data-amount="1000">KES 1,000</button>
+                                    <button type="button" class="amount-btn px-4 py-2 border border-green-500 rounded-md text-green-700 font-medium hover:bg-green-50 active:bg-green-100 focus:outline-none focus:ring-2 focus:ring-green-500" data-amount="2500">KES 2,500</button>
+                                    <button type="button" class="amount-btn px-4 py-2 border border-green-500 rounded-md text-green-700 font-medium hover:bg-green-50 active:bg-green-100 focus:outline-none focus:ring-2 focus:ring-green-500" data-amount="5000">KES 5,000</button>
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">KES</span>
+                                    <input type="number" id="amount" name="amount" min="1" max="50000" class="w-full px-4 py-2 pl-12 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 placeholder-gray-500" placeholder="Enter custom amount (1 - 50,000)" required aria-required="true" aria-describedby="amountError">
+                                </div>
+                                <p class="mt-1 text-xs text-gray-500">Minimum donation: KES 1, Maximum: KES 50,000</p>
+                                <div id="amountError" class="text-red-500 text-xs mt-1 hidden">Please enter an amount between KES 1 and 50,000</div>
+                            </div>
+                            <!-- M-Pesa Instructions -->
+                            <div id="mpesa-instructions" class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                <h4 class="font-medium text-green-800 mb-2">M-Pesa Payment Instructions</h4>
+                                <p class="text-sm text-green-700">After submitting, you will receive an M-Pesa STK push on your phone. Enter your PIN to complete the donation.</p>
+                            </div>
+                            <!-- Message -->
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message (Optional)</label>
+                                <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 placeholder-gray-500 resize-none" placeholder="Leave a message (max 200 characters)" maxlength="200" aria-describedby="char-count"></textarea>
+                                <p id="char-count" class="mt-1 text-xs text-gray-500">0/200 characters</p>
+                            </div>
+                            <!-- Submit Button -->
+                            <button type="submit" id="donate-btn" class="w-full bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-md font-semibold flex items-center justify-center transition duration-300">
+                                <svg id="loading-spinner" class="animate-spin h-5 w-5 mr-2 text-white hidden" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                                </svg>
+                                <span>Donate Now</span>
+                            </button>
+                        </form>
+                        <div id="donation-message" class="mt-4 hidden"></div>
+                    </div>
+                    <div id="payment-status" class="mt-4 hidden">
+                        <div id="status-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="processingModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full text-center">
+            <svg class="animate-spin h-10 w-10 text-green-600 mx-auto mb-4" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <h3 class="text-lg font-semibold text-gray-800">Processing Donation...</h3>
+            <p class="text-gray-600 mt-2">Please wait while we process your donation.</p>
+        </div>
+    </div>
+
+    <div id="resultModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full text-center">
+            <div class="mx-auto w-16 h-16 mb-4" id="statusIcon"></div>
+            <h3 id="resultTitle" class="text-xl font-semibold text-gray-800 mb-2"></h3>
+            <p id="resultMessage" class="text-gray-600 mb-4"></p>
+            <div id="receiptDetails" class="text-sm text-gray-600 mb-4 hidden">
+                <p><strong>Receipt Number:</strong> <span id="receiptNumber"></span></p>
+                <p><strong>Date:</strong> <span id="transactionDate"></span></p>
+                <p><strong>Amount:</strong> <span id="receiptAmount"></span></p>
+            </div>
+            <button id="closeResultBtn" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md font-semibold transition duration-300">Close</button>
+        </div>
+    </div>
+
+    
+    <script>
+        // Configuration
+        const API_BASE_URL = 'https://jogoobasescouting.onrender.com/api'; 
+        
+        // Global variables
+        let currentTransaction = null;
+        let statusCheckInterval = null;
+
+        // DOM Elements
+        const donationForm = document.getElementById('donation-form');
+        const donateBtn = document.getElementById('donate-btn');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const processingModal = document.getElementById('processingModal');
+        const resultModal = document.getElementById('resultModal');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const charCount = document.getElementById('char-count');
+        const messageInput = document.getElementById('message');
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            loadDonationStats();
+            startPeriodicStatsUpdate();
+        });
+
+        function setupEventListeners() {
+            // Form submission
+            donationForm.addEventListener('submit', handleFormSubmit);
+            
+            // Amount button clicks
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const amount = this.dataset.amount;
+                    document.getElementById('amount').value = amount;
+                    updateAmountButtons(amount);
+                });
+            });
+
+            // Message character count
+            messageInput.addEventListener('input', function() {
+                const count = this.value.length;
+                charCount.textContent = `${count}/200 characters`;
+            });
+
+            // Close result modal
+            document.getElementById('closeResultBtn').addEventListener('click', closeResultModal);
+
+            // Phone number formatting
+            document.getElementById('phone').addEventListener('input', function() {
+                let value = this.value.replace(/\D/g, ''); // Remove non-digits
+                if (value.startsWith('0')) {
+                    value = value.substring(1);
+                }
+                if (value.startsWith('254')) {
+                    value = value.substring(3);
+                }
+                this.value = value;
+            });
+
+            // Real-time validation
+            setupFieldValidation();
+        }
+
+        function setupFieldValidation() {
+            // Name validation
+            document.getElementById('name').addEventListener('blur', function() {
+                validateField('name', this.value.trim().length >= 2, 'Please enter your full name');
+            });
+
+            // Email validation
+            document.getElementById('email').addEventListener('blur', function() {
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                validateField('email', emailPattern.test(this.value), 'Please enter a valid email address');
+            });
+
+            // Phone validation
+            document.getElementById('phone').addEventListener('blur', function() {
+                const phonePattern = /^7\d{8}$/;
+                validateField('phone', phonePattern.test(this.value), 'Please enter a valid phone number starting with 7 (9 digits)');
+            });
+
+            // Amount validation
+            document.getElementById('amount').addEventListener('blur', function() {
+                const amount = parseInt(this.value);
+                validateField('amount', amount >= 1 && amount <= 50000, 'Please enter an amount between KES 1 and 50,000');
+            });
+        }
+
+        function validateField(fieldName, isValid, errorMessage) {
+            const field = document.getElementById(fieldName);
+            const errorDiv = document.getElementById(fieldName + 'Error');
+            
+            if (isValid) {
+                field.classList.remove('border-red-500');
+                field.classList.add('border-green-500');
+                errorDiv.classList.add('hidden');
+            } else {
+                field.classList.remove('border-green-500');
+                field.classList.add('border-red-500');
+                errorDiv.textContent = errorMessage;
+                errorDiv.classList.remove('hidden');
+            }
+            
+            return isValid;
+        }
+
+        function updateAmountButtons(selectedAmount) {
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                if (btn.dataset.amount === selectedAmount) {
+                    btn.classList.add('bg-green-600', 'text-white');
+                    btn.classList.remove('bg-white', 'text-green-700');
+                } else {
+                    btn.classList.add('bg-white', 'text-green-700');
+                    btn.classList.remove('bg-green-600', 'text-white');
+                }
+            });
+        }
+
+        function validateForm() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const amount = parseInt(document.getElementById('amount').value);
+
+            let isValid = true;
+
+            // Validate name
+            if (!validateField('name', name.length >= 2, 'Please enter your full name')) {
+                isValid = false;
+            }
+
+            // Validate email
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!validateField('email', emailPattern.test(email), 'Please enter a valid email address')) {
+                isValid = false;
+            }
+
+            // Validate phone
+            const phonePattern = /^7\d{8}$/;
+            if (!validateField('phone', phonePattern.test(phone), 'Please enter a valid phone number starting with 7 (9 digits)')) {
+                isValid = false;
+            }
+
+            // Validate amount
+            if (!validateField('amount', amount >= 1 && amount <= 50000 && !isNaN(amount), 'Please enter an amount between KES 1 and 50,000')) {
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                showNotification('Please fix the errors above', 'error');
+                return;
+            }
+
+            try {
+                setLoadingState(true);
+                
+                const formData = {
+                    name: document.getElementById('name').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    amount: parseInt(document.getElementById('amount').value),
+                    message: document.getElementById('message').value.trim()
+                };
+
+                const response = await fetch(`${API_BASE_URL}/donate`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.detail || 'Failed to process donation');
+                }
+
+                if (result.success) {
+                    currentTransaction = result.transaction_reference;
+                    showProcessingModal();
+                    startStatusChecking();
+                    showNotification('STK push sent! Please check your phone and enter your M-Pesa PIN.', 'success');
+                } else {
+                    throw new Error(result.message || 'Failed to initiate payment');
+                }
+
+            } catch (error) {
+                console.error('Error submitting donation:', error);
+                showNotification(error.message || 'Failed to process donation. Please try again.', 'error');
+            } finally {
+                setLoadingState(false);
+            }
+        }
+
+        function setLoadingState(isLoading) {
+            if (isLoading) {
+                donateBtn.disabled = true;
+                loadingSpinner.classList.remove('hidden');
+                donateBtn.querySelector('span').textContent = 'Processing...';
+            } else {
+                donateBtn.disabled = false;
+                loadingSpinner.classList.add('hidden');
+                donateBtn.querySelector('span').textContent = 'Donate Now';
+            }
+        }
+
+        function showProcessingModal() {
+            processingModal.classList.remove('hidden');
+        }
+
+        function hideProcessingModal() {
+            processingModal.classList.add('hidden');
+        }
+
+        function showResultModal(success, title, message, receiptData = null) {
+            hideProcessingModal();
+            
+            const statusIcon = document.getElementById('statusIcon');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultMessage = document.getElementById('resultMessage');
+            const receiptDetails = document.getElementById('receiptDetails');
+
+            if (success) {
+                statusIcon.innerHTML = `
+                    <svg class="w-16 h-16 text-green-600 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                `;
+            } else {
+                statusIcon.innerHTML = `
+                    <svg class="w-16 h-16 text-red-600 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                `;
+            }
+
+            resultTitle.textContent = title;
+            resultMessage.textContent = message;
+
+            if (receiptData && success) {
+                document.getElementById('receiptNumber').textContent = receiptData.receipt_number || 'N/A';
+                document.getElementById('transactionDate').textContent = new Date(receiptData.transaction_date || Date.now()).toLocaleString();
+                document.getElementById('receiptAmount').textContent = `KES ${receiptData.amount || 0}`;
+                receiptDetails.classList.remove('hidden');
+            } else {
+                receiptDetails.classList.add('hidden');
+            }
+
+            resultModal.classList.remove('hidden');
+        }
+
+        function closeResultModal() {
+            resultModal.classList.add('hidden');
+            if (statusCheckInterval) {
+                clearInterval(statusCheckInterval);
+                statusCheckInterval = null;
+            }
+            currentTransaction = null;
+            
+            // Reset form
+            donationForm.reset();
+            document.getElementById('char-count').textContent = '0/200 characters';
+            updateAmountButtons(null);
+            
+            // Clear field validations
+            ['name', 'email', 'phone', 'amount'].forEach(field => {
+                const input = document.getElementById(field);
+                const error = document.getElementById(field + 'Error');
+                input.classList.remove('border-red-500', 'border-green-500');
+                error.classList.add('hidden');
+            });
+
+            // Refresh stats
+            loadDonationStats();
+        }
+
+        async function startStatusChecking() {
+            if (!currentTransaction) return;
+
+            statusCheckInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/transaction/${currentTransaction}`);
+                    
+                    if (!response.ok) {
+                        throw new Error('Failed to check transaction status');
+                    }
+
+                    const transaction = await response.json();
+
+                    if (transaction.status === 'completed') {
+                        clearInterval(statusCheckInterval);
+                        statusCheckInterval = null;
+                        
+                        showResultModal(
+                            true,
+                            'Donation Successful!',
+                            'Thank you for your generous donation. Your contribution will make a difference in Kwale County.',
+                            transaction.payment_details
+                        );
+                    } else if (transaction.status === 'failed') {
+                        clearInterval(statusCheckInterval);
+                        statusCheckInterval = null;
+                        
+                        showResultModal(
+                            false,
+                            'Donation Failed',
+                            transaction.result_desc || 'The payment was not completed. Please try again.'
+                        );
+                    }
+                } catch (error) {
+                    console.error('Error checking transaction status:', error);
+                }
+            }, 3000); // Check every 3 seconds
+
+            // Stop checking after 5 minutes
+            setTimeout(() => {
+                if (statusCheckInterval) {
+                    clearInterval(statusCheckInterval);
+                    statusCheckInterval = null;
+                    showResultModal(
+                        false,
+                        'Transaction Timeout',
+                        'The transaction is taking longer than expected. Please check your M-Pesa messages or try again.'
+                    );
+                }
+            }, 300000); // 5 minutes
+        }
+
+        async function loadDonationStats() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/donations/stats`);
+                
+                if (response.ok) {
+                    const stats = await response.json();
+                    updateProgressBar(stats.progress_percentage, stats.total_raised, stats.goal);
+                }
+            } catch (error) {
+                console.error('Error loading donation stats:', error);
+            }
+        }
+
+        function updateProgressBar(percentage, totalRaised, goal) {
+            progressBar.style.width = `${percentage}%`;
+            progressText.textContent = `KES ${totalRaised.toLocaleString()} / ${goal.toLocaleString()}`;
+        }
+
+        function startPeriodicStatsUpdate() {
+            // Update stats every 30 seconds
+            setInterval(loadDonationStats, 30000);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transition-opacity duration-300 ${
+                type === 'success' ? 'bg-green-100 border border-green-400 text-green-700' :
+                type === 'error' ? 'bg-red-100 border border-red-400 text-red-700' :
+                'bg-blue-100 border border-blue-400 text-blue-700'
+            }`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <span class="mr-2">${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-2 font-bold">×</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Error handling for network issues
+        window.addEventListener('online', () => {
+            showNotification('Connection restored', 'success');
+        });
+
+        window.addEventListener('offline', () => {
+            showNotification('Connection lost. Please check your internet connection.', 'error');
+        });
+    </script>
+</body>
+</html>
